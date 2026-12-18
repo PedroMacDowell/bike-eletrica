@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: sfinge
+    runtime: node
+    plan: free
+    buildCommand: npm run install:ci && npm run build
+    startCommand: npm run start:render
+    healthCheckPath: /
+    envVars:
+      - key: SFINGE_ACCESS_KEY
+        sync: false
