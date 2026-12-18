@@ -28,7 +28,11 @@ if (!accessKey || !/^[a-zA-Z0-9_-]{28}$/.test(accessKey)) {
 mkdirSync(storage, { recursive: true });
 
 const varsFile = path.join(storage, "render.dev.vars");
-writeFileSync(varsFile, `SFINGE_ACCESS_KEY=${accessKey}\n`, { mode: 0o600 });
+writeFileSync(
+  varsFile,
+  `SFINGE_ACCESS_KEY=${accessKey}\nSFINGE_TRUST_PROXY=true\n`,
+  { mode: 0o600 },
+);
 
 const commonArgs = [
   "--config",

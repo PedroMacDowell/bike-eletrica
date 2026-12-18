@@ -27,11 +27,29 @@ export async function isManager() {
       .first())
   );
 }
+function requestOrigin(req: Request) {
+  const url = new URL(req.url);
+  if (env.SFINGE_TRUST_PROXY === "true") {
+    const forwardedProto = req.headers
+      .get("x-forwarded-proto")
+      ?.split(",")[0]
+      .trim()
+      .toLowerCase();
+    url.protocol =
+      forwardedProto === "http" || forwardedProto === "https"
+        ? `${forwardedProto}:`
+        : "https:";
+  }
+  return url.origin;
+}
+export function isSecureRequest(req: Request) {
+  return requestOrigin(req).startsWith("https://");
+}
 export function sameSite(req: Request) {
   return (
     req.headers.get("x-sfinge") === "admin" &&
     (!req.headers.has("origin") ||
-      req.headers.get("origin") === new URL(req.url).origin)
+      req.headers.get("origin") === requestOrigin(req))
   );
 }
 export const reject = () =>

@@ -3,13 +3,14 @@ import {
   sameSite,
   reject,
   digest,
+  isSecureRequest,
   sessionId,
   sessionName,
   ttl,
 } from "@/lib/permissions";
 
 function response(req: Request, value: string) {
-  const secure = new URL(req.url).protocol === "https:" ? "; Secure" : "";
+  const secure = isSecureRequest(req) ? "; Secure" : "";
   return Response.json(
     { ok: true },
     {
